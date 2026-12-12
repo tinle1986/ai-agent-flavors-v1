@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 936" width="990" height="936" role="img" aria-labelledby="t d">
 <title id="t">Agent collaboration workflow</title>
-<desc id="d">Six-stage loop: validate the bet, plan, design, build and verify, release and run, measure and report. Each stage hands a deliverable to the next through an owner approval gate, and the measured report loops back into strategy.</desc>
+<desc id="d">Six-stage loop: validate the bet, plan, design, build and verify, release and run, measure and report. Each stage hands a deliverable to the next through an owner approval gate, and the measured report loops back into strategy. In release and run, an optional security loop passes findings from the red team to the purple lead to the blue team, then back to the red team for retest.</desc>
 <style>
   .bg{fill:#ffffff} .band{fill:#eceff4} .chip{fill:#ffffff;stroke:#dde1e8} .opt{stroke:#5b6270;stroke-dasharray:4 3}
   .ph{font:700 14px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#16191f}
@@ -72,6 +72,13 @@
 <rect class="chip" x="186" y="670" width="158" height="34" rx="8"/><circle class="pink" cx="200" cy="687" r="5"/><text class="nm" x="212" y="685">DevOps</text><text class="role" x="212" y="698">deploy, monitor</text>
 <rect class="chip" x="352" y="670" width="158" height="34" rx="8"/><circle class="blue" cx="366" cy="687" r="5"/><text class="nm" x="378" y="685">DBA</text><text class="role" x="378" y="698">migrate, backup</text>
 <rect class="chip" x="518" y="670" width="158" height="34" rx="8"/><circle class="orange" cx="532" cy="687" r="5"/><text class="nm" x="544" y="685">Copywriter</text><text class="role" x="544" y="698">launch copy</text>
+<text class="q" x="38" y="746">+ security loop</text>
+<rect class="chip opt" x="186" y="712" width="158" height="34" rx="8"/><circle class="red" cx="200" cy="729" r="5"/><text class="nm" x="212" y="727">Red team</text><text class="role" x="212" y="740">pentest, retest</text>
+<rect class="chip opt" x="392" y="712" width="158" height="34" rx="8"/><circle class="purple" cx="406" cy="729" r="5"/><text class="nm" x="418" y="727">Purple lead</text><text class="role" x="418" y="740">triage, track, close</text>
+<rect class="chip opt" x="598" y="712" width="158" height="34" rx="8"/><circle class="blue" cx="612" cy="729" r="5"/><text class="nm" x="624" y="727">Blue team</text><text class="role" x="624" y="740">fix, detect, respond</text>
+<line class="hand" x1="346" y1="729" x2="390" y2="729" marker-end="url(#ah)"/>
+<line class="hand" x1="552" y1="729" x2="596" y2="729" marker-end="url(#ah)"/>
+<path class="loop" d="M 677 746 V 751 H 265 V 748" marker-end="url(#ahb)"/>
 <line class="hand" x1="514" y1="758" x2="514" y2="817" marker-end="url(#ah)"/>
 <text class="art" x="534" y="792">live feature · usage events · costs</text>
 <rect class="band" x="20" y="820" width="850" height="96" rx="12"/>

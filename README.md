@@ -57,7 +57,7 @@ You don't need every agent for every job. A solo side project might use five; an
 2. **Plan.** Product Owner, BA, UI/UX, Scrum Master. *Gate: Definition of Ready.*
 3. **Design.** Solution Architect, Software Architect, Security, DBA, Data Engineer, AI Harness when AI is involved. *Gate: owner approves design decisions.*
 4. **Build & verify.** Full-Stack builds; Software Architect reviews each PR's design; QA and Security verify; Technical Writer documents; Scrum Master clears blockers. *Gate: Definition of Done, owner approves release.*
-5. **Release & run.** DevOps, DBA, Copywriter.
+5. **Release & run.** DevOps, DBA, Copywriter. Security loop when a pentest report arrives: Red → Purple → Blue → Red retest.
 6. **Measure & report.** Data Analyst, Finance, Scrum Master, Product Owner, Software Architect (tech-debt review), CEO. The report feeds the next round of step 1.
 
 Suggested starting teams:
