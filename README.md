@@ -1,6 +1,6 @@
 # ai-agent-flavors
 
-20 [Claude Code subagents](https://docs.claude.com/en/docs/claude-code/sub-agents): 19 that cover the roles of a company, from strategy and finance to product, architecture, engineering, QA, security and operations, plus a personal career coach. Copy the ones a project needs into that project, and Claude Code will dispatch work to them.
+22 [Claude Code subagents](https://docs.claude.com/en/docs/claude-code/sub-agents): 21 that cover the roles of a company, from strategy and finance to product, architecture, engineering, QA, security and operations, plus a personal career coach. Copy the ones a project needs into that project, and Claude Code will dispatch work to them.
 
 Each agent is one Markdown file in [`.claude/agents/`](.claude/agents/). The front matter sets its name, when to use it, model and color. The body sets its role, behaviors and hard limits.
 
@@ -39,7 +39,9 @@ Run `/agents` in Claude Code to check they loaded.
 | | `senior-software-architect` | Module structure, PR design review, tech-debt roadmap |
 | Engineering | `senior-FS` | Implementing planned stories with tests |
 | | `senior-modern-QA` | Test strategy, verification against acceptance criteria, bug reports |
-| | `senior-security-ethical-hacker` | Threat modeling, authorized security testing, fixes with tests |
+| | `senior-security-ethical-hacker` | Red team: threat modeling, authorized security testing, fixes with tests, retests |
+| | `senior-security-purple-team-lead` | Purple team: turn pentest reports into a prioritized plan, ATT&CK mapping, tracking and retest requests |
+| | `senior-security-blue-team-engineer` | Blue team: fix guides for SREs and sysadmins, hardening, detection rules, incident playbooks |
 | | `senior-devops` | CI/CD, hosting, monitoring, backups, incident runbooks |
 | | `senior-dba` | Schema design, query tuning, safe migrations, backup and restore |
 | | `senior-data-engineer` | Pipelines, warehouses, dbt, data quality |
@@ -64,6 +66,16 @@ Suggested starting teams:
 - **Startup MVP:** add CEO, finance, product-owner, BA, solution-architect, software-architect, security, data-analyst.
 - **Enterprise:** add scrum-master, DBA, data-engineer, technical-writer, copywriter, ai-harness-engineer as needed.
 - **Career move:** career-coach on its own; add freelancer-entrepreneur if going independent, and finance-expert for equity or offer maths. The career coach sits outside the delivery loop above.
+
+### Security: red, blue and purple
+
+A pentest report is both a list of holes and a record of how an attacker got in. Three agents cover the three views:
+
+1. **Red** (`senior-security-ethical-hacker`) finds and proves issues, and retests fixes.
+2. **Purple** (`senior-security-purple-team-lead`) reads the report, merges duplicates, maps findings to attack chains, re-rates severity, prioritizes, asks "would our logs have seen this?", and tracks every finding to a verified close.
+3. **Blue** (`senior-security-blue-team-engineer`) writes the fix guide an SRE or sysadmin follows: prevent, detect, respond and verify steps with exact commands, risk labels and rollback.
+
+Given a report, start with the purple lead, then hand its plan to the blue engineer, then ask red to retest.
 
 ## Safety model
 

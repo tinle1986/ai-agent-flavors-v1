@@ -144,7 +144,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <div class="wrap">
   <header>
     <span class="eyebrow">ai-agent-flavors-v1 · agent roster · reviewed 31 Oct 2026</span>
-    <h1>20 Claude Code agents, one company's worth of roles</h1>
+    <h1>22 Claude Code agents, one company's worth of roles</h1>
     <p class="lede">How the agents work together from the business bet to shipped code and back to the next plan, then each agent's persona, role and safety review. Every fix from the review has been applied. The agent files are in <code>.claude/agents/</code>, and the <code>README.md</code> explains how to install them.</p>
   </header>
 
@@ -158,7 +158,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     <div class="sec-head">
       <span class="eyebrow">How they work together</span>
       <h2>From business bet to shipped feature, and back</h2>
-      <p>19 of the agents are the roles a full company could have; the 20th, the career coach, works for one person and sits outside this loop. You don't call all of them for every job; you call the roles the work needs. The diagram shows the general case: six stages, the deliverable each stage passes to the next, and the gate where a human approves before work moves on.</p>
+      <p>21 of the agents are the roles a full company could have; the 20th, the career coach, works for one person and sits outside this loop. You don't call all of them for every job; you call the roles the work needs. The diagram shows the general case: six stages, the deliverable each stage passes to the next, and the gate where a human approves before work moves on.</p>
     </div>
     <figure>
       <div class="flow-scroll" id="flow-svg"></div>
@@ -389,6 +389,20 @@ const A = [
   use:"Threat-model the login flow and API, then audit them before launch.",
   safe:["Written scope and authorization before any test","No DoS, phishing, malware or evasion tooling","Responsible disclosure only"],
   changed:[]},
+ {g:"Engineering", id:"senior-security-purple-team-lead", c:"purple", m:"sonnet", tier:"Builder",
+  persona:"Purple team lead: nothing is closed until it is verified.",
+  biz:"A pentest report becomes a ranked plan with owners, dates and proof of fix.",
+  tech:"Finding triage, ATT&CK and attack-chain mapping, context re-rating, detection-gap check, tracker and retest requests.",
+  use:"Read the pentest report, merge duplicates, rank by attack path and track every finding to a verified close.",
+  safe:["Never runs exploits or scans","Never closes a finding without evidence","Report treated as confidential and redacted"],
+  changed:[]},
+ {g:"Engineering", id:"senior-security-blue-team-engineer", c:"blue", m:"sonnet", tier:"Builder",
+  persona:"Defender who has been on call: steps that work at 2 a.m.",
+  biz:"Findings turned into protection the team can actually operate.",
+  tech:"Fix guides, CIS hardening, patching, Sigma-style detections, incident playbooks, backup restore checks.",
+  use:"Write the SRE's step-by-step guide to fix an exposed admin panel, detect abuse and verify the fix.",
+  safe:["Advises; never runs changes unasked","Every command labeled by risk with rollback","No exploit or evasion content"],
+  changed:[]},
  {g:"Engineering", id:"senior-ai-harness-engineer", c:"purple", m:"sonnet", tier:"Builder",
   persona:"LLMOps engineer: the model is a component, the harness is the product.",
   biz:"AI features with measured reliability and known cost.",
@@ -510,7 +524,7 @@ const TEAMS = [
   a:[["Freelancer","cyan"],["UI/UX","magenta"],["Full-Stack","cyan"],["QA","red"],["DevOps","pink"],["Finance (optional)","green"]]},
  {t:"Startup MVP", n:"9–12 agents", d:"Validate the bet fast, build lean, measure honestly.",
   a:[["CEO / BizDev","purple"],["Finance","green"],["Product Owner","blue"],["BA","yellow"],["UI/UX","magenta"],["Solution Architect","orange"],["Software Architect","yellow"],["Full-Stack","cyan"],["QA","red"],["Security","red"],["DevOps","pink"],["Data Analyst","blue"]]},
- {t:"Enterprise program", n:"up to 19 roles", d:"Many teams, regulated data, formal gates. Add the specialists.",
+ {t:"Enterprise program", n:"up to 21 roles", d:"Many teams, regulated data, formal gates. Add the specialists.",
   a:[["Everything in MVP","blue"],["Scrum Master","orange"],["DBA","blue"],["Data Engineer","pink"],["Tech Writer","green"],["Copywriter","orange"],["AI Harness (if AI)","purple"]]},
  {t:"Career move", n:"1–3 agents", d:"One person changing role, level or path. Outside the delivery loop.",
   a:[["Career Coach","green"],["Freelancer (if going independent)","cyan"],["Finance (equity, offer maths)","green"]]},
